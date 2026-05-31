@@ -1,0 +1,6 @@
+#pragma once
+// MQTT
+#define CONFIG_MQTT_BROKER_URI "mqtt://192.168.1.x"
+#define CONFIG_MQTT_USERNAME "your_username"
+#define CONFIG_MQTT_PASSWORD "your_password"
+#define CONFIG_MQTT_TOPIC "pendeln/departures"
