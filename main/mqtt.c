@@ -33,6 +33,8 @@ void mqtt_event_handler(void *handler_args, esp_event_base_t base,
 
   case MQTT_EVENT_DATA:
     ESP_LOGI(MQTT_TAG, "MQTT_EVENT_DATA");
+    printf("Topic: %.*s\n", event->topic_len, event->topic);
+    printf("Data: %.*s\n", event->data_len, event->data);
     break;
 
   case MQTT_EVENT_ERROR:
