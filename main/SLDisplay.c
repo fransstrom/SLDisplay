@@ -13,9 +13,6 @@ void app_main(void) {
   ESP_ERROR_CHECK(esp_event_loop_create_default());
   ESP_ERROR_CHECK(example_connect());
   mqtt_init();
-  vTaskDelay(pdMS_TO_TICKS(100)); // let other tasks breathe
   i2c_scan();
   lcd_init();
-  lcd_set_cursor(0, 0);
-  lcd_print("Pendeln test 123");
 }

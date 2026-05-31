@@ -1,12 +1,35 @@
 #include "mqtt.h"
 #include "esp_crt_bundle.h"
 #include "esp_log.h"
+#include "lcd.h"
 #include "mqtt_client.h"
 #include <config.h>
+#include <stdio.h>
+#include <string.h>
 static const char *MQTT_TAG = "MQTT";
 
 static esp_mqtt_client_handle_t mqtt_client;
 
+static void handle_mqtt_data(esp_mqtt_event_handle_t event) {
+  char topic[64] = {0};
+  char buf[32] = {0};
+
+  snprintf(topic, sizeof(topic), "%.*s", event->topic_len, event->topic);
+  snprintf(buf, sizeof(buf), "%.*s", event->data_len, event->data);
+
+  ESP_LOGI(MQTT_TAG, "Topic: %s | Data: %s", topic, buf);
+
+  if (strcmp(topic, "sl/route_title") == 0) {
+    lcd_clear_row(0);
+    lcd_set_cursor(0, 0);
+    lcd_print(buf);
+  } else if (strcmp(topic, "sl/departure") == 0) {
+    strcat(buf, " minutes");
+    lcd_clear_row(1);
+    lcd_set_cursor(0, 1);
+    lcd_print(buf);
+  }
+}
 void mqtt_event_handler(void *handler_args, esp_event_base_t base,
                         int32_t event_id, void *event_data) {
   esp_mqtt_event_handle_t event = event_data;
@@ -14,8 +37,9 @@ void mqtt_event_handler(void *handler_args, esp_event_base_t base,
   switch ((esp_mqtt_event_id_t)event_id) {
   case MQTT_EVENT_CONNECTED:
     ESP_LOGI(MQTT_TAG, "MQTT_EVENT_CONNECTED");
-    // Test subcription
-    esp_mqtt_client_subscribe(mqtt_client, "date", 0);
+    // Subscribe to sl topics
+    esp_mqtt_client_subscribe(mqtt_client, "sl/departure", 0);
+    esp_mqtt_client_subscribe(mqtt_client, "sl/route_title", 0);
     ESP_LOGI(MQTT_TAG, "Subscribed to date");
     break;
 
@@ -33,8 +57,7 @@ void mqtt_event_handler(void *handler_args, esp_event_base_t base,
 
   case MQTT_EVENT_DATA:
     ESP_LOGI(MQTT_TAG, "MQTT_EVENT_DATA");
-    printf("Topic: %.*s\n", event->topic_len, event->topic);
-    printf("Data: %.*s\n", event->data_len, event->data);
+    handle_mqtt_data(event_data);
     break;
 
   case MQTT_EVENT_ERROR:
@@ -47,9 +70,8 @@ void mqtt_event_handler(void *handler_args, esp_event_base_t base,
 }
 
 void mqtt_init() {
-  ESP_LOGI(MQTT_TAG, "TEST");
 
-  // Following config required for MQTT over TLS
+  // Following config is required for MQTT over TLS
   const esp_mqtt_client_config_t mqtt_cfg = {
       .broker.address.hostname = CONFIG_MQTT_BROKER_URI,
       .broker.address.port = 8883,

@@ -55,9 +55,8 @@ void lcd_init(void) {
   vTaskDelay(pdMS_TO_TICKS(1));
   lcd_cmd(0x0C); // display on, cursor off
   vTaskDelay(pdMS_TO_TICKS(1));
-  lcd_cmd(0x01);                 // clear display
-  vTaskDelay(pdMS_TO_TICKS(10)); // clear takes up to 1.52ms; be generous
-  lcd_cmd(0x06);                 // entry mode: increment, no shift
+  lcd_clear();
+  lcd_cmd(0x06); // entry mode: increment, no shift
   vTaskDelay(pdMS_TO_TICKS(1));
 }
 
@@ -70,6 +69,16 @@ void lcd_print(const char *str) {
   while (*str) {
     lcd_data(*str++);
   }
+}
+
+void lcd_clear() {
+  lcd_cmd(0x01);
+  vTaskDelay(pdMS_TO_TICKS(10));
+}
+
+void lcd_clear_row(uint8_t row) {
+  lcd_set_cursor(0, row);
+  lcd_print("                "); // 16 spaces
 }
 
 void i2c_scan(void) {
