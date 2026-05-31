@@ -1,7 +1,6 @@
 #include "lcd.h"
 #include "driver/i2c.h"
 #include "esp_log.h"
-#include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #define I2C_MASTER_SCL_IO 9
 #define I2C_MASTER_SDA_IO 8
@@ -52,13 +51,13 @@ void lcd_init(void) {
   lcd_send_nibble(0x2);
   vTaskDelay(pdMS_TO_TICKS(1));
 
-  lcd_cmd(0x28);                // 4-bit, 2 lines, 5x8 font
+  lcd_cmd(0x28); // 4-bit, 2 lines, 5x8 font
   vTaskDelay(pdMS_TO_TICKS(1));
-  lcd_cmd(0x0C);                // display on, cursor off
+  lcd_cmd(0x0C); // display on, cursor off
   vTaskDelay(pdMS_TO_TICKS(1));
-  lcd_cmd(0x01);                // clear display
+  lcd_cmd(0x01);                 // clear display
   vTaskDelay(pdMS_TO_TICKS(10)); // clear takes up to 1.52ms; be generous
-  lcd_cmd(0x06);                // entry mode: increment, no shift
+  lcd_cmd(0x06);                 // entry mode: increment, no shift
   vTaskDelay(pdMS_TO_TICKS(1));
 }
 

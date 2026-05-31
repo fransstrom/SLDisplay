@@ -1,11 +1,7 @@
 #include "esp_event.h"
-#include "esp_log.h"
 #include "esp_netif.h"
 #include "lcd.h"
 #include "nvs_flash.h"
-#include <stdio.h>
-
-#include "esp_wifi.h"
 #include "protocol_examples_common.h"
 #include <mqtt.h>
 #define TAG "simple_connect_example"
@@ -21,5 +17,5 @@ void app_main(void) {
   i2c_scan();
   lcd_init();
   lcd_set_cursor(0, 0);
-  lcd_print("Pendeln test");
+  lcd_print("Pendeln test 123");
 }
