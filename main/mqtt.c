@@ -30,6 +30,7 @@ static void handle_mqtt_data(esp_mqtt_event_handle_t event) {
     lcd_print(buf);
   }
 }
+
 void mqtt_event_handler(void *handler_args, esp_event_base_t base,
                         int32_t event_id, void *event_data) {
   esp_mqtt_event_handle_t event = event_data;
@@ -70,7 +71,6 @@ void mqtt_event_handler(void *handler_args, esp_event_base_t base,
 }
 
 void mqtt_init() {
-
   // Following config is required for MQTT over TLS
   const esp_mqtt_client_config_t mqtt_cfg = {
       .broker.address.hostname = CONFIG_MQTT_BROKER_URI,
