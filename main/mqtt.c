@@ -22,13 +22,11 @@ static void handle_mqtt_data(esp_mqtt_event_handle_t event) {
   if (strcmp(topic, "sl/route_title") == 0) {
     lcd_clear_row(0);
     lcd_set_cursor(0, 0);
-    lcd_print(buf);
   } else if (strcmp(topic, "sl/departure") == 0) {
-    strcat(buf, " minutes");
     lcd_clear_row(1);
     lcd_set_cursor(0, 1);
-    lcd_print(buf);
   }
+  lcd_print(buf);
 }
 
 void mqtt_event_handler(void *handler_args, esp_event_base_t base,
