@@ -1,5 +1,3 @@
-#ifndef LCD_H
-#define LCD_H
 #include <stdint.h>
 #pragma once
 void lcd_init(void);
@@ -8,4 +6,3 @@ void lcd_print(const char *str);
 void lcd_clear(void);
 void lcd_clear_row(uint8_t row);
 void i2c_scan(void);
-#endif // !LCD_H
